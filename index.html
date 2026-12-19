@@ -202,12 +202,21 @@
                     </div>
                     <h2>Colposcopy Centre</h2>
                     <p>Support for cervical cancer prevention and early detection through Pap smear, HPV DNA testing and colposcopy.</p>
-                    <a class="department-read-more" href="treatment.html#colposcopy">Read More</a>
+                    <a class="department-read-more" href="colposcopy.html">Read More</a>
                 </div>
             </div>
         </div>
     </section>
         <!-- department section end -->
+
+        <section class="featured-video-section" aria-labelledby="home-featured-video-title">
+            <div class="featured-video">
+                <h2 id="home-featured-video-title">Watch Our Video</h2>
+                <div class="featured-video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/NU00OThuAd0" title="Khaneja Medical featured video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
 
         <!-- Appointment section start -->
                 <!-- first section ends -->
@@ -292,9 +301,6 @@
                 <h2>Our Gallery</h2>
                 <div class="gal-cont">
                     <div class="gal-box">
-                        <img src="images/g_custom6.jpg" alt="MAX Onco-Con 2026 Poster, Ghaziabad">
-                    </div>
-                    <div class="gal-box">
                         <img src="images/g_custom7.jpg" alt="KALKI Trust Event, Staff members at Clinic desk">
                     </div>
                     <div class="gal-box">
@@ -321,6 +327,12 @@
                 </div>
             </div>
         </section>
+        <dialog class="gallery-lightbox" aria-label="Full-size gallery photo">
+            <button class="gallery-lightbox-close" type="button" aria-label="Close full-size photo">&times;</button>
+            <button class="gallery-lightbox-nav gallery-lightbox-previous" type="button" aria-label="Previous photo"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+            <img src="" alt="">
+            <button class="gallery-lightbox-nav gallery-lightbox-next" type="button" aria-label="Next photo"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+        </dialog>
 
 
          <!-- Gallery section -->
@@ -356,7 +368,7 @@
             </div>
             <div class="fix">
                 
-              <span><a href="facilities.html#colposcopy">Colposcopy Centre</a></span>
+              <span><a href="colposcopy.html">Colposcopy Centre</a></span>
           </div>
           <div class="fix">
                 
@@ -508,5 +520,68 @@
         <span class="department-call-mark" aria-hidden="true"><i class="fa fa-phone"></i><small>24/7</small></span>
         <strong>98101726232</strong>
     </a>
+    <script>
+        (function () {
+            const galleryLightbox = document.querySelector('.gallery-lightbox');
+            const galleryLightboxImage = galleryLightbox.querySelector('img');
+            const galleryImages = Array.from(document.querySelectorAll('#gall .gal-box img'));
+            let currentGalleryImageIndex = 0;
+
+            function showGalleryImage(index) {
+                currentGalleryImageIndex = (index + galleryImages.length) % galleryImages.length;
+                const image = galleryImages[currentGalleryImageIndex];
+                galleryLightboxImage.src = image.currentSrc || image.src;
+                galleryLightboxImage.alt = image.alt || 'Gallery photo ' + (currentGalleryImageIndex + 1);
+            }
+
+            document.querySelectorAll('#gall .gal-box').forEach(function (card, index) {
+                const image = card.querySelector('img');
+                const expandButton = document.createElement('button');
+                const expandIcon = document.createElement('i');
+
+                expandButton.className = 'gallery-expand-button';
+                expandButton.type = 'button';
+                expandButton.setAttribute('aria-label', image.alt
+                    ? 'View full-size image: ' + image.alt
+                    : 'View full-size gallery image ' + (index + 1));
+                expandIcon.className = 'fa fa-expand';
+                expandIcon.setAttribute('aria-hidden', 'true');
+                expandButton.appendChild(expandIcon);
+                card.appendChild(expandButton);
+
+                expandButton.addEventListener('click', function () {
+                    showGalleryImage(index);
+                    galleryLightbox.showModal();
+                    galleryLightbox.querySelector('.gallery-lightbox-close').focus();
+                });
+            });
+
+            galleryLightbox.querySelector('.gallery-lightbox-previous').addEventListener('click', function () {
+                showGalleryImage(currentGalleryImageIndex - 1);
+            });
+
+            galleryLightbox.querySelector('.gallery-lightbox-next').addEventListener('click', function () {
+                showGalleryImage(currentGalleryImageIndex + 1);
+            });
+
+            galleryLightbox.querySelector('.gallery-lightbox-close').addEventListener('click', function () {
+                galleryLightbox.close();
+            });
+
+            galleryLightbox.addEventListener('keydown', function (event) {
+                if (event.key === 'ArrowLeft') {
+                    showGalleryImage(currentGalleryImageIndex - 1);
+                } else if (event.key === 'ArrowRight') {
+                    showGalleryImage(currentGalleryImageIndex + 1);
+                }
+            });
+
+            galleryLightbox.addEventListener('click', function (event) {
+                if (event.target === galleryLightbox) {
+                    galleryLightbox.close();
+                }
+            });
+        }());
+    </script>
 </body>
 </html>
